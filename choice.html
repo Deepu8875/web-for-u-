@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Choice Confirmed</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fdf2f8, #eff6ff);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px 35px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      text-align: center;
+      width: min(90%, 500px);
+    }
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: #666;
+      font-size: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 10px 16px;
+      background: #ec4899;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1 id="title">Thanks for choosing!</h1>
+    <p id="message">Your choice has been saved.</p>
+    <a class="btn" href="thanks.html">Back</a>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const choice = params.get('choice');
+    const title = document.getElementById('title');
+    const message = document.getElementById('message');
+
+    const labels = {
+      cafe: 'cafe',
+      karaoke: 'karaoke',
+      drink: 'drink',
+      bed: 'bed'
+    };
+
+    if (choice && labels[choice]) {
+      title.textContent = `Thanks for choosing ${labels[choice]}!`;
+      message.textContent = `You selected ${labels[choice]} for your date.`;
+    }
+  </script>
+</body>
+</html>

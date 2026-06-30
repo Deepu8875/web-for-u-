@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Where would you like to go?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #fef3c7, #fce7f3);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 30px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+      width: min(90%, 760px);
+      text-align: center;
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      color: #333;
+    }
+
+    p {
+      color: #666;
+      margin-bottom: 20px;
+    }
+
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+
+    .option-card {
+      background: #fff8f2;
+      border: 2px solid #f3d0b8;
+      border-radius: 14px;
+      padding: 12px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .option-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0,0,0,0.12);
+    }
+
+    .option-card:disabled {
+      opacity: 0.7;
+      cursor: default;
+    }
+
+    .option-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-bottom: 8px;
+    }
+
+    .option-card span {
+      font-size: 16px;
+      font-weight: bold;
+      color: #444;
+    }
+
+    .popup {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.9);
+      background: #fff;
+      color: #333;
+      padding: 20px 28px;
+      border-radius: 12px;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+    }
+
+    .popup.show {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    .selected-message {
+      margin-top: 18px;
+      font-weight: bold;
+      color: #c2410c;
+      min-height: 24px;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 10px 16px;
+      background: #2563eb;
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Where would you like to go?!</h1>
+
+    <div id="selected-message" class="selected-message"></div>
+
+    <div class="gallery">
+      <button class="option-card" type="button" data-label="cafe">
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=800&q=80" alt="Cafe" />
+        <span>Cafe</span>
+      </button>
+
+      <button class="option-card" type="button" data-label="roadtrip">
+        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=800&q=80" alt="Road Trip" />
+        <span>Road Trip</span>
+      </button>
+
+      <button class="option-card" type="button" data-label="shopping">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1200&q=90" alt="Boutique Shopping" />
+        <span>Shopping</span>
+      </button>
+
+      <button class="option-card" type="button" data-label="bed">
+        <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80" alt="Bed" />
+        <span>Bed</span>
+      </button>
+    </div>
+
+    <a class="back-btn" href="index.html">Back</a>
+  </div>
+
+  <div id="popup" class="popup">Thanks for choosing <span id="popup-choice"></span>!</div>
+
+  <script>
+    const popup = document.getElementById('popup');
+    const popupChoice = document.getElementById('popup-choice');
+    const selectedMessage = document.getElementById('selected-message');
+
+    const labels = {
+      cafe: 'cafe',
+      karaoke: 'karaoke',
+      drink: 'drink',
+      bed: 'bed'
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const choice = params.get('choice');
+
+    if (choice && labels[choice]) {
+      selectedMessage.textContent = `Thanks for choosing ${labels[choice]}!`;
+    }
+
+    document.querySelectorAll('.option-card').forEach((card) => {
+      card.addEventListener('click', () => {
+        popupChoice.textContent = 'bed';
+        document.querySelectorAll('.option-card').forEach((item) => item.disabled = true);
+        popup.classList.add('show');
+        setTimeout(() => {
+          window.location.href = 'choice.html?choice=bed';
+        }, 900);
+      });
+    });
+  </script>
+</body>
+</html>
